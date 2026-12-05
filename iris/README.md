@@ -35,3 +35,16 @@ const mission = IRIS.createMission({ target: 'example' });
 
 ## Activation boundary
 The runtime is active as an executable library in this repository. Existing application runtime remains unchanged. Integration into the application's execution path is a separate controlled change.
+
+## Integrated tool orchestration
+
+The five-lane orchestration layer is available as an additive module under `iris/orchestration/`.
+
+Load order:
+1. `iris-runtime.js`
+2. `orchestration/capability-registry.js`
+3. `orchestration/integrated-orchestrator.js`
+
+The capability registry accepts host-injected adapters. The coordinator requires one handler for each of the five lanes and advances the existing IRIS mission lifecycle. See [orchestration/README.md](./orchestration/README.md) for contracts, authorization, lane results and host integration.
+
+This addition does not alter the player application or activate host adapters automatically.
