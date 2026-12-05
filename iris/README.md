@@ -38,13 +38,14 @@ The runtime is active as an executable library in this repository. Existing appl
 
 ## Integrated tool orchestration
 
-The five-lane orchestration layer is available as an additive module under `iris/orchestration/`.
+The five-worker orchestration layer is available as an additive module under `iris/orchestration/`.
 
 Load order:
 1. `iris-runtime.js`
 2. `orchestration/capability-registry.js`
-3. `orchestration/integrated-orchestrator.js`
+3. `orchestration/independent-worker.js`
+4. `orchestration/integrated-orchestrator.js`
 
-The capability registry accepts host-injected adapters. The coordinator requires one handler for each of the five lanes and advances the existing IRIS mission lifecycle. See [orchestration/README.md](./orchestration/README.md) for contracts, authorization, lane results and host integration.
+The orchestrator dispatches five independent worker instances concurrently. Each worker has its own identity, execution state, event stream, handler and capability registry. The coordinator routes events and correlates results; it does not execute the five responsibilities as one sequential handler. See [orchestration/README.md](./orchestration/README.md) for worker contracts, authorization, event routing and host integration.
 
 This addition does not alter the player application or activate host adapters automatically.
