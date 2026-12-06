@@ -1,31 +1,31 @@
 # Portable Memory Ledger (PML) — Test Scaffold
 
-This directory is an isolated prototype for testing a portable, provider-neutral memory ledger. It does not change the video-player application.
+This isolated prototype tests a portable, provider-neutral memory ledger. It does not modify the video-player application.
 
 ## Design rules
 - The ledger is the source of truth; AI providers are replaceable clients.
-- Preserve source records and provenance; do not silently rewrite history.
-- `events.jsonl` is append-only. Corrections are new events.
+- Preserve source records and provenance.
+- `events.jsonl` is append-only; corrections must be new events.
 - `current_state.json` is a rebuildable projection, not the audit log.
-- Relationships use stable IDs so records can connect across projects.
-- Snapshots accelerate recovery; they do not replace the event history.
-- Keep secrets, credentials, personal data, and production records out of this test fixture.
+- Relationships use stable IDs across projects and record types.
+- Snapshots accelerate recovery but do not replace event history.
+- Never place secrets, credentials, personal data, or production records in this public test fixture.
 
-## Layout
-- `manifest.json`: package identity, schema version, and capabilities.
-- `current_state.json`: latest materialized state and checkpoint pointer.
+## Package layout
+- `manifest.json`: package identity, format version, capabilities.
+- `current_state.json`: latest materialized state.
 - `events.jsonl`: append-only event stream.
 - `relationships.jsonl`: links among entities and records.
-- `knowledge/`: reusable knowledge records.
-- `processes/`: execution state, acceptance criteria, and handoff notes.
-- `snapshots/`: checkpoint metadata and recovery notes.
-- `schemas/`: machine-readable record contracts.
+- `knowledge/`: reusable knowledge notes.
+- `processes/`: execution state, acceptance criteria, handoffs.
+- `snapshots/`: checkpoint metadata.
+- `schemas/`: JSON Schema contracts.
+- `tests/`: validation, consistency, and export/import tests.
 
-## Initial test
-1. Parse the manifest and JSON/JSONL files.
-2. Validate stable IDs and event ordering.
-3. Rebuild a projection from events.
-4. Verify that a correction is appended rather than replacing an earlier event.
-5. Export this folder and import it into another implementation.
+## Automated validation
+GitHub Actions runs the Python test suite when ledger files change on this experiment branch or in a pull request. Tests cover JSON/JSONL parsing, JSON Schema validation, event ordering and unique IDs, current-state projection consistency, relationship endpoints, checkpoint consistency, and export/import round-trip.
 
-This is a format prototype only. No database, cloud bucket, scheduler, or automated backup is provisioned by this commit.
+Latest observed workflow run: **success**. The workflow is configured to run again after subsequent commits.
+
+## Boundaries
+This is a file-format prototype, not a deployed storage service. No database, object-storage bucket, server, scheduler, production backup, or paid resource has been provisioned. The checkpoint is demonstration metadata, not a disaster-recovery backup.
