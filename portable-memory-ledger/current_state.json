@@ -1,0 +1,11 @@
+{
+  "ledger_id": "pml-test-rongyok-video-player",
+  "state_version": 1,
+  "status": "prototype",
+  "last_applied_event_id": "evt_demo_0001",
+  "last_sequence": 1,
+  "active_processes": [],
+  "open_decisions": [],
+  "checkpoints": [],
+  "projection_note": "Demonstration state only; rebuild from events.jsonl before treating as authoritative."
+}
