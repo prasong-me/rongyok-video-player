@@ -1,0 +1,37 @@
+{
+  "format": "portable-memory-ledger",
+  "format_version": "0.1.0",
+  "package_id": "pml-test-rongyok-video-player",
+  "created_at": "2026-12-06T00:00:00Z",
+  "updated_at": "2026-12-06T00:00:00Z",
+  "default_encoding": "UTF-8",
+  "record_formats": {
+    "events": "JSONL",
+    "relationships": "JSONL",
+    "state": "JSON",
+    "metadata": "JSON"
+  },
+  "identity": {
+    "id_strategy": "stable-opaque-ids",
+    "id_prefixes": ["evt_", "ent_", "rel_", "prc_", "snap_"]
+  },
+  "integrity": {
+    "event_log": "append-only",
+    "hash_algorithm": "sha256",
+    "hashes_required": false,
+    "signature_required": false
+  },
+  "capabilities": [
+    "portable-export",
+    "event-history",
+    "relationship-links",
+    "state-projection",
+    "checkpoint-metadata",
+    "provenance"
+  ],
+  "security": {
+    "contains_secrets": false,
+    "contains_personal_data": false,
+    "classification": "test-fixture"
+  }
+}

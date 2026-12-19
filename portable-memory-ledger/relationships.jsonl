@@ -1,0 +1,1 @@
+{"relationship_id":"rel_demo_0001","from_id":"ent_demo_ledger","to_id":"evt_demo_0001","relationship_type":"has_initialization_event","created_by_event_id":"evt_demo_0001","metadata":{"fixture":true}}

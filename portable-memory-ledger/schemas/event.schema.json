@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/pml/schemas/event.schema.json",
+  "title": "Portable Memory Ledger Event",
+  "type": "object",
+  "required": ["event_id", "sequence", "event_type", "occurred_at", "recorded_at", "actor", "payload", "provenance"],
+  "properties": {
+    "event_id": {"type": "string", "minLength": 1},
+    "sequence": {"type": "integer", "minimum": 1},
+    "event_type": {"type": "string", "minLength": 1},
+    "occurred_at": {"type": "string", "format": "date-time"},
+    "recorded_at": {"type": "string", "format": "date-time"},
+    "actor": {
+      "type": "object",
+      "required": ["type", "id"],
+      "properties": {
+        "type": {"type": "string"},
+        "id": {"type": "string"}
+      },
+      "additionalProperties": false
+    },
+    "entity_id": {"type": "string"},
+    "payload": {"type": "object"},
+    "provenance": {
+      "type": "object",
+      "required": ["source"],
+      "properties": {
+        "source": {"type": "string"},
+        "source_ref": {"type": "string"},
+        "content_hash": {"type": "string"}
+      },
+      "additionalProperties": true
+    },
+    "correlation_id": {"type": "string"},
+    "idempotency_key": {"type": "string"}
+  },
+  "additionalProperties": false
+}
