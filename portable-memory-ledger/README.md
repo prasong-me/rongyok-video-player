@@ -23,9 +23,16 @@ This isolated prototype tests a portable, provider-neutral memory ledger. It doe
 - `tests/`: validation, consistency, and export/import tests.
 
 ## Automated validation
-GitHub Actions runs the Python test suite when ledger files change on this experiment branch or in a pull request. Tests cover JSON/JSONL parsing, JSON Schema validation, event ordering and unique IDs, current-state projection consistency, relationship endpoints, checkpoint consistency, and export/import round-trip.
+GitHub Actions runs the Python test suite when ledger files change on this experiment branch or in a pull request. Tests cover JSON/JSONL parsing, JSON Schema validation (including date-time formats), event ordering and unique IDs, current-state sequence/event ID and ledger status against event history, relationship endpoints, checkpoint sequence/event ID pairs against the event log, and export/import round-trip. Regression tests exercise rejected invalid timestamps, checkpoint mismatches, and inconsistent status, as well as valid timestamps and historical checkpoints.
 
-Latest observed workflow run: **success**. The workflow is configured to run again after subsequent commits.
+The status replay check is limited to this fixture's ledger entity and status-bearing events; it is not a general-purpose projection engine. Checkpoint validation checks metadata references, not content hashes or disaster recovery.
+
+Run the checks locally from this directory in an isolated Python environment:
+
+```sh
+python -m pip install jsonschema==4.26.0 rfc3339-validator==0.1.4
+python -m unittest discover -s tests -v
+```
 
 ## Boundaries
 This is a file-format prototype, not a deployed storage service. No database, object-storage bucket, server, scheduler, production backup, or paid resource has been provisioned. The checkpoint is demonstration metadata, not a disaster-recovery backup.
